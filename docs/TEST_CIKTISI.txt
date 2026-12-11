@@ -1,0 +1,129 @@
+newman
+
+TaskFlow API
+
+→ API Bilgisi (GET /)
+  GET http://localhost:3000/ [200 OK, 382B, 20ms]
+  ✓  Durum kodu 200
+
+❏ 01 - Görev CRUD (Zorunlu)
+↳ 1 - Görev Ekleme (POST /tasks)
+  POST http://localhost:3000/tasks [201 Created, 636B, 4ms]
+  ✓  Durum kodu 201
+  ✓  Görev oluşturuldu ve id döndü
+  ✓  Varsayılan durum pending
+
+↳ 2 - Görev Listeleme (GET /tasks)
+  GET http://localhost:3000/tasks [200 OK, 2.11kB, 2ms]
+  ✓  Durum kodu 200
+  ✓  Görev listesi dizi olarak döndü
+  ✓  Yeni eklenen görev listede
+
+↳ 3 - Görev Detayı (GET /tasks/:id)
+  GET http://localhost:3000/tasks/6 [200 OK, 586B, 2ms]
+  ✓  Durum kodu 200
+  ✓  Doğru görev getirildi
+
+↳ 4 - Görev Güncelleme (PUT /tasks/:id)
+  PUT http://localhost:3000/tasks/6 [200 OK, 628B, 2ms]
+  ✓  Durum kodu 200
+  ✓  Görev güncellendi
+
+↳ 5 - Görev Kısmi Güncelleme (PATCH /tasks/:id)
+  PATCH http://localhost:3000/tasks/6 [200 OK, 626B, 3ms]
+  ✓  Durum kodu 200
+  ✓  Durum completed oldu
+
+↳ 6 - Görev Silme (DELETE /tasks/:id)
+  DELETE http://localhost:3000/tasks/6 [200 OK, 621B, 3ms]
+  ✓  Durum kodu 200
+  ✓  Görev silindi
+
+↳ 7 - Silinen Görev Kontrolü (GET /tasks/:id)
+  GET http://localhost:3000/tasks/6 [404 Not Found, 303B, 2ms]
+  ✓  Durum kodu 404
+
+❏ 02 - Hata Senaryoları
+↳ Eksik/Geçersiz Veri ile Görev Ekleme (400)
+  POST http://localhost:3000/tasks [400 Bad Request, 607B, 3ms]
+  ✓  Durum kodu 400
+  ✓  Hata mesajları döndü
+
+↳ Geçersiz id (400)
+  GET http://localhost:3000/tasks/abc [400 Bad Request, 340B, 2ms]
+  ✓  Durum kodu 400
+
+↳ Olmayan Görev (404)
+  GET http://localhost:3000/tasks/99999 [404 Not Found, 307B, 1ms]
+  ✓  Durum kodu 404
+
+↳ Tanımsız Endpoint (404)
+  GET http://localhost:3000/olmayan-endpoint [404 Not Found, 315B, 4ms]
+  ✓  Durum kodu 404
+
+❏ 03 - Filtreleme, Arama, Sayfalama (İsteğe Bağlı)
+↳ Duruma Göre Filtreleme
+  GET http://localhost:3000/tasks?status=completed [200 OK, 865B, 7ms]
+  ✓  Durum kodu 200
+  ✓  Hepsi completed
+
+↳ Önceliğe Göre Filtreleme
+  GET http://localhost:3000/tasks?priority=high [200 OK, 883B, 2ms]
+  ✓  Durum kodu 200
+  ✓  Hepsi high
+
+↳ Görev Arama
+  GET http://localhost:3000/tasks/search?keyword=backend [200 OK, 593B, 1ms]
+  ✓  Durum kodu 200
+  ✓  Sonuç dizi
+
+↳ Kullanıcı Bazlı Listeleme
+  GET http://localhost:3000/tasks/assignee/musa [200 OK, 883B, 2ms]
+  ✓  Durum kodu 200
+  ✓  Hepsi musa
+
+↳ Sayfalama
+  GET http://localhost:3000/tasks?page=1&limit=2 [200 OK, 942B, 1ms]
+  ✓  Durum kodu 200
+  ✓  En fazla 2 kayıt
+  ✓  Sayfalama bilgisi var
+
+↳ Sıralama
+  GET http://localhost:3000/tasks?sort=createdAt [200 OK, 1.79kB, 2ms]
+  ✓  Durum kodu 200
+
+❏ 04 - Raporlama (İsteğe Bağlı)
+↳ Tamamlanan Görev Sayısı
+  GET http://localhost:3000/reports/completed [200 OK, 899B, 1ms]
+  ✓  Durum kodu 200
+  ✓  completedCount var
+
+↳ Bekleyen Görev Sayısı
+  GET http://localhost:3000/reports/pending [200 OK, 913B, 1ms]
+  ✓  Durum kodu 200
+  ✓  pendingCount var
+
+↳ Genel Sistem Özeti
+  GET http://localhost:3000/reports/summary [200 OK, 558B, 1ms]
+  ✓  Durum kodu 200
+  ✓  Özet alanları var
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              21 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              21 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │               0 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              39 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 330ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 10.77kB (approx)                       │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 3ms [min: 1ms, max: 20ms, s.d.: 4ms] │
+└─────────────────────────────────────────────────────────────┘
