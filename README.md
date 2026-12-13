@@ -9,9 +9,7 @@ TaskFlow; bir yazılım şirketinin ekip içindeki görevleri oluşturmasını, 
 | [Proje Tanıtım Dokümanı](docs/PROJE_TANITIM_DOKUMANI.md) ([PDF](docs/PROJE_TANITIM_DOKUMANI.pdf)) | Amaç, senaryo, sistem özeti |
 | [Veri Modeli ve API Tasarımı](docs/VERI_MODELI_VE_API_TASARIMI.md) | Aşama 1 çıktıları: veri yapıları, mimari, endpoint listesi |
 | [API Dokümantasyonu](docs/API_DOKUMANTASYONU.md) | Her endpoint için request/response örnekleri |
-| [Test Senaryoları](docs/TEST_SENARYOLARI.md) | Postman test senaryoları ve sonuçları |
 | [Test Ekran Görüntüleri](screenshots/) | Postman CRUD test ekran görüntüleri |
-| [Test Çıktısı](docs/TEST_CIKTISI.txt) | Koleksiyonun komut satırından çalıştırılma çıktısı |
 | [Postman Koleksiyonu](postman/) | Postman'e içe aktarılabilir koleksiyon |
 
 ---

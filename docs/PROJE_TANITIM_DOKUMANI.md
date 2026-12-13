@@ -58,4 +58,4 @@ Sistemin tüm işlevleri bir arayüz yerine HTTP istekleriyle kullanılır; bu s
 
 # 6. Test ve Teslim
 
-Tüm CRUD endpoint'leri Postman koleksiyonu ile test edilmiştir. Koleksiyondaki 21 isteğin tamamı ve 39 otomatik test başarıyla geçmiştir. Test çıktısı `docs/TEST_CIKTISI.txt` dosyasında, Postman ekran görüntüleri `screenshots/` klasöründe, kurulum adımları `README.md` dosyasındadır.
+Tüm CRUD endpoint'leri Postman koleksiyonu ile test edilmiştir. Koleksiyondaki 21 istek ve 39 otomatik test başarıyla geçmiştir. Postman ekran görüntüleri `screenshots/` klasöründe, kurulum adımları `README.md` dosyasındadır.
